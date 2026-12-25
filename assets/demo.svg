@@ -1,31 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="364" viewBox="0 0 960 364" role="img" aria-labelledby="t">
-<title id="t">AliasGraphLens CLI run on the committed fixtures</title>
-<rect width="960" height="364" rx="16" fill="#0d1524"/>
-<rect width="960" height="38" rx="16" fill="#182438"/>
-<rect y="22" width="960" height="16" fill="#182438"/>
-<circle cx="26" cy="19" r="6" fill="#ff6b6b"/><circle cx="48" cy="19" r="6" fill="#ffd166"/><circle cx="70" cy="19" r="6" fill="#52d9b0"/>
-<text x="480" y="24" font-family="Consolas, 'Courier New', monospace" font-size="13" text-anchor="middle" fill="#8da9c6">aliasgraphlens - examples</text>
-<g xml:space="preserve" font-family="Consolas, 'Courier New', monospace" font-size="15">
-<text x="28" y="72" fill="#8da9c6">$ aliasgraphlens examples/clean.json</text>
-<text x="28" y="96" fill="#52d9b0">AliasGraphLens  |  PASS</text>
-<text x="28" y="116" fill="#cdd8e7">  canonical_classes          2</text>
-<text x="28" y="136" fill="#cdd8e7">  aliases                    2</text>
-<text x="28" y="156" fill="#cdd8e7">  bad_aliases                0</text>
-<text x="28" y="176" fill="#cdd8e7">  use --json for diagnostic details</text>
-<text x="28" y="196" fill="#52d9b0">$ echo exit $?   # 0</text>
-<text x="28" y="230" fill="#8da9c6">$ aliasgraphlens examples/flagged.json</text>
-<text x="28" y="254" fill="#ffad85">AliasGraphLens  |  REVIEW</text>
-<text x="28" y="274" fill="#cdd8e7">  canonical_classes          2</text>
-<text x="28" y="294" fill="#cdd8e7">  aliases                    3</text>
-<text x="28" y="314" fill="#cdd8e7">  bad_aliases                3</text>
-<text x="28" y="334" fill="#ffad85">$ echo exit $?   # 1</text>
-<text x="520" y="72" fill="#8da9c6">$ aliasgraphlens missing.json</text>
-<text x="520" y="96" font-size="13" fill="#ff6b6b">input error: [Errno 2] No such file or directory:</text>
-<text x="520" y="116" fill="#ff6b6b">'missing.json'</text>
-<text x="520" y="136" fill="#ff6b6b">$ echo exit $?   # 2</text>
-<text x="520" y="230" fill="#8da9c6">exit codes</text>
-<text x="520" y="254" fill="#cdd8e7">0  all aliases resolve cleanly</text>
-<text x="520" y="274" fill="#cdd8e7">1  valid input, flagged aliases</text>
-<text x="520" y="294" fill="#cdd8e7">2  invalid input or I/O error</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="364" viewBox="0 0 960 364" role="img" xml:lang="en">
+<title>AliasGraphLens CLI output</title>
+<rect x="0" y="0" width="960" height="364" fill="#0a1426" rx="18" stroke="none"/>
+<text x="29" y="40" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="start">AliasGraphLens</text>
+<text x="928" y="39" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">Command line  /  sample runs</text>
+<g xml:space="preserve">
+<rect x="22" y="61" width="451" height="279" fill="#101e32" rx="13" stroke="#304363"/>
+<circle cx="42" cy="85" r="5" fill="#6de6c4"/>
+<text x="57" y="91" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="650" fill="#6de6c4" text-anchor="start">Policy passed</text>
+<text x="449" y="91" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="500" fill="#b7c8df" text-anchor="end">exit 0</text>
+<rect x="22" y="107" width="451" height="1" fill="#304363" rx="0" stroke="none"/>
+<text x="37" y="136" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="550" fill="#78eac6" text-anchor="start">$ aliasgraphlens examples/clean.json</text>
+<text x="37" y="161" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#6de6c4" text-anchor="start">AliasGraphLens  |  PASS</text>
+<text x="37" y="185" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  canonical_classes          2</text>
+<text x="37" y="209" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  aliases                    2</text>
+<text x="37" y="233" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  bad_aliases                0</text>
+<text x="37" y="257" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#b7c8df" text-anchor="start">  use --json for diagnostic details</text>
+<rect x="487" y="61" width="451" height="279" fill="#101e32" rx="13" stroke="#304363"/>
+<circle cx="507" cy="85" r="5" fill="#ffbd7d"/>
+<text x="522" y="91" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="650" fill="#ffbd7d" text-anchor="start">Review required</text>
+<text x="914" y="91" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="500" fill="#b7c8df" text-anchor="end">exit 1</text>
+<rect x="487" y="107" width="451" height="1" fill="#304363" rx="0" stroke="none"/>
+<text x="502" y="136" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="550" fill="#78eac6" text-anchor="start">$ aliasgraphlens examples/flagged.json</text>
+<text x="502" y="161" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#ffbd7d" text-anchor="start">AliasGraphLens  |  REVIEW</text>
+<text x="502" y="185" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  canonical_classes          2</text>
+<text x="502" y="209" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  aliases                    3</text>
+<text x="502" y="233" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  bad_aliases                3</text>
+<text x="502" y="257" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#b7c8df" text-anchor="start">  use --json for diagnostic details</text>
 </g>
 </svg>

@@ -27,6 +27,34 @@ AliasGraphLens walks the declared directed graph once per alias and reports, for
 <img src="assets/concept.svg" alt="Clean chain, ambiguous alias, and cycle examples from the committed fixtures" width="960">
 </div>
 
+### A single change that triggers review
+
+Modify the passing example in memory. The original file stays intact.
+
+```python
+import json
+from pathlib import Path
+from aliasgraphlens import analyze
+
+path = Path("examples/clean.json")
+payload = json.loads(path.read_text(encoding="utf-8"))
+assert analyze(payload, path.parent)["ok"]
+payload["edges"][0]["target"] = "lake"
+report = analyze(payload, path.parent)
+assert not report["ok"]
+print(report["summary"])
+```
+
+Expected summary
+
+```json
+{
+  "canonical_classes": 2,
+  "aliases": 2,
+  "bad_aliases": 2
+}
+```
+
 ## Quick Start
 
 Python 3.11+, no runtime dependencies, no network, no GPU, no API keys.

@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="AliasGraphLens 横幅" width="960">
+<img src="assets/banner.zh-CN.svg" alt="AliasGraphLens 横幅" width="960">
 
 **解析类别别名，并给出歧义、循环或悬空映射的具体证据。**
 
-<img src="assets/badges.svg" alt="python 3.11+, dependencies 0, version 0.1.0, ruff 0.17.8, license 0BSD" height="22">
+<img src="assets/badges.zh-CN.svg" alt="python 3.11+, dependencies 0, version 0.1.0, ruff 0.17.8, license 0BSD" height="22">
 
 [English](README.md) · 简体中文
 
@@ -24,8 +24,36 @@
 AliasGraphLens 对每个别名各做一次有向图遍历，报告它到达了哪些规范类别，并给出失败背后的确切证据（循环成员、悬空名称）。
 
 <div align="center">
-<img src="assets/concept.svg" alt="来自示例文件的正常链、歧义别名与循环" width="960">
+<img src="assets/concept.zh-CN.svg" alt="来自示例文件的正常链、歧义别名与循环" width="960">
 </div>
+
+### 只改一处，验证判定边界
+
+在内存中修改通过检查的样例，观察判定如何改变。原文件保持不变。
+
+```python
+import json
+from pathlib import Path
+from aliasgraphlens import analyze
+
+path = Path("examples/clean.json")
+payload = json.loads(path.read_text(encoding="utf-8"))
+assert analyze(payload, path.parent)["ok"]
+payload["edges"][0]["target"] = "lake"
+report = analyze(payload, path.parent)
+assert not report["ok"]
+print(report["summary"])
+```
+
+预期摘要
+
+```json
+{
+  "canonical_classes": 2,
+  "aliases": 2,
+  "bad_aliases": 2
+}
+```
 
 ## 快速开始
 
@@ -45,7 +73,7 @@ python -m aliasgraphlens examples/flagged.json
 ```
 
 <div align="center">
-<img src="assets/demo.svg" alt="CLI 在示例文件上的终端输出与退出码" width="960">
+<img src="assets/demo.zh-CN.svg" alt="CLI 在示例文件上的终端输出与退出码" width="960">
 </div>
 
 ## 工作原理

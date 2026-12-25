@@ -1,33 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-labelledby="t d">
-<title id="t">AliasGraphLens</title>
-<desc id="d">Resolve class aliases and witness ambiguous, cyclic, or dangling mappings.</desc>
-<defs>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1524"/><stop offset="1" stop-color="#14213a"/></linearGradient>
-<linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#52d9b0"/><stop offset="1" stop-color="#75b8f6"/></linearGradient>
-<marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#75b8f6"/></marker>
-</defs>
-<rect width="960" height="280" rx="22" fill="url(#bg)"/>
-<rect width="960" height="6" fill="url(#bar)"/>
-<g font-family="Segoe UI, Helvetica, Arial, sans-serif">
-<text x="48" y="58" font-size="13" letter-spacing="4" fill="#8da9c6">LABEL TAXONOMY / ALIAS GRAPH CHECK</text>
-<text x="48" y="116" font-size="52" font-weight="700" fill="#f3f7ff">AliasGraphLens</text>
-<text x="48" y="152" font-size="18" fill="#b9c9df">Resolve class aliases and witness ambiguous,</text>
-<text x="48" y="176" font-size="18" fill="#b9c9df">cyclic, or dangling mappings.</text>
-<rect x="48" y="206" width="150" height="32" rx="16" fill="#182438" stroke="#34465f"/>
-<text x="123" y="227" font-size="14" text-anchor="middle" fill="#52d9b0">zero dependencies</text>
-<rect x="210" y="206" width="150" height="32" rx="16" fill="#182438" stroke="#34465f"/>
-<text x="285" y="227" font-size="14" text-anchor="middle" fill="#75b8f6">deterministic JSON</text>
-<rect x="372" y="206" width="120" height="32" rx="16" fill="#182438" stroke="#34465f"/>
-<text x="432" y="227" font-size="14" text-anchor="middle" fill="#ffad85">CI exit codes</text>
-</g>
-<rect x="528" y="36" width="384" height="208" rx="16" fill="#101a2c" stroke="#34465f"/>
-<circle cx="552" cy="62" r="5" fill="#ff6b6b"/><circle cx="570" cy="62" r="5" fill="#ffd166"/><circle cx="588" cy="62" r="5" fill="#52d9b0"/>
-<g xml:space="preserve" font-family="Consolas, 'Courier New', monospace" font-size="14">
-<text x="552" y="98" fill="#8da9c6">$ aliasgraphlens examples/flagged.json</text>
-<text x="552" y="126" fill="#ffad85">AliasGraphLens  |  REVIEW</text>
-<text x="552" y="150" fill="#cdd8e7">  canonical_classes          2</text>
-<text x="552" y="172" fill="#cdd8e7">  aliases                    3</text>
-<text x="552" y="194" fill="#cdd8e7">  bad_aliases                3</text>
-<text x="552" y="226" fill="#8da9c6">exit 1</text>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" xml:lang="en">
+<title>AliasGraphLens · Resolve class aliases and witness ambiguous, cyclic, or dangling mappings.</title>
+<rect x="0" y="0" width="960" height="280" fill="#0a1426" rx="20" stroke="none"/>
+<defs><pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#304565"/></pattern></defs>
+<rect x="528" y="0" width="432" height="280" fill="url(#mesh)" rx="16" stroke="none"/>
+<rect x="38" y="45" width="6" height="6" fill="#78eac6" rx="2" stroke="none"/>
+<rect x="47" y="39" width="6" height="12" fill="#78eac6" rx="2" stroke="none"/>
+<rect x="56" y="33" width="6" height="18" fill="#78eac6" rx="2" stroke="none"/>
+<text x="80" y="50" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="650" fill="#78eac6" text-anchor="start">LABEL  MAPPING</text>
+<text x="36" y="116" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="49" font-weight="700" fill="#eff6ff" text-anchor="start">AliasGraphLens</text>
+<text x="40" y="157" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">Resolve class aliases and witness ambiguous,</text>
+<text x="40" y="182" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">cyclic, or dangling mappings.</text>
+<rect x="40" y="220" width="136" height="31" fill="#162a42" rx="15" stroke="#304363"/>
+<text x="108.0" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Python 3.11+</text>
+<rect x="188" y="220" width="109" height="31" fill="#162a42" rx="15" stroke="#304363"/>
+<text x="242.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Local CLI</text>
+<rect x="309" y="220" width="65" height="31" fill="#162a42" rx="15" stroke="#304363"/>
+<text x="341.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">JSON</text>
+<rect x="580" y="31" width="346" height="218" fill="#132239" rx="14" stroke="#304363"/>
+<circle cx="606" cy="60" r="5" fill="#78eac6"/>
+<text x="622" y="65" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#b7c8df" text-anchor="start">Example comparison</text>
+<rect x="600" y="82" width="305" height="1" fill="#304363" rx="0" stroke="none"/>
+<text x="602" y="115" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="19" font-weight="600" fill="#eff6ff" text-anchor="start">bad_aliases</text>
+<text x="603" y="163" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#6de6c4" text-anchor="start">Pass</text>
+<text x="903" y="163" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
+<text x="603" y="213" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#ffbd7d" text-anchor="start">Review</text>
+<text x="903" y="213" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">3</text>
 </svg>
