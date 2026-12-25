@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="340" viewBox="0 0 960 340" role="img" aria-labelledby="t d">
+<title id="t">Why alias graphs need witnesses</title>
+<desc id="d">Three alias graphs from the committed fixtures: a clean chain, an ambiguous alias, and a two-node cycle.</desc>
+<defs>
+<marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9Z" fill="#75b8f6"/></marker>
+<marker id="ab" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9Z" fill="#ffad85"/></marker>
+</defs>
+<rect width="960" height="340" rx="20" fill="#101827"/>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<text x="480" y="38" font-size="20" font-weight="700" text-anchor="middle" fill="#f3f7ff">A flat alias table hides what the graph can do</text>
+<text x="480" y="62" font-size="14" text-anchor="middle" fill="#8da9c6">Same dictionary format, three very different outcomes (fixtures: examples/clean.json, examples/flagged.json)</text>
+
+<rect x="24" y="84" width="288" height="236" rx="16" fill="#182438" stroke="#2f6f5e"/>
+<text x="168" y="114" font-size="16" font-weight="700" text-anchor="middle" fill="#52d9b0">Clean chain  |  exit 0</text>
+<g font-size="15" text-anchor="middle" fill="#f4f7fb">
+<rect x="42" y="168" width="72" height="34" rx="8" fill="#101827" stroke="#75b8f6"/><text x="78" y="190">stream</text>
+<rect x="132" y="168" width="72" height="34" rx="8" fill="#101827" stroke="#75b8f6"/><text x="168" y="190">river</text>
+<rect x="222" y="168" width="72" height="34" rx="8" fill="#0f2f2a" stroke="#52d9b0"/><text x="258" y="190">water</text>
+</g>
+<path d="M114 185 H130" stroke="#75b8f6" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M204 185 H220" stroke="#75b8f6" stroke-width="2" marker-end="url(#ar)"/>
+<text x="168" y="248" font-size="14" text-anchor="middle" fill="#cdd8e7">every alias reaches exactly one</text>
+<text x="168" y="268" font-size="14" text-anchor="middle" fill="#cdd8e7">canonical class</text>
+<text x="168" y="300" font-size="13" text-anchor="middle" fill="#52d9b0">bad_aliases: 0</text>
+
+<rect x="336" y="84" width="288" height="236" rx="16" fill="#182438" stroke="#7a4d3a"/>
+<text x="480" y="114" font-size="16" font-weight="700" text-anchor="middle" fill="#ffad85">Ambiguous alias  |  exit 1</text>
+<g font-size="15" text-anchor="middle" fill="#f4f7fb">
+<rect x="354" y="168" width="60" height="34" rx="8" fill="#101827" stroke="#ffad85"/><text x="384" y="190">x</text>
+<rect x="540" y="136" width="72" height="34" rx="8" fill="#0f2f2a" stroke="#52d9b0"/><text x="576" y="158">water</text>
+<rect x="540" y="200" width="72" height="34" rx="8" fill="#0f2f2a" stroke="#52d9b0"/><text x="576" y="222">road</text>
+</g>
+<path d="M414 178 L536 156" stroke="#ffad85" stroke-width="2" marker-end="url(#ab)"/>
+<path d="M414 192 L536 214" stroke="#ffad85" stroke-width="2" marker-end="url(#ab)"/>
+<text x="480" y="262" font-size="14" text-anchor="middle" fill="#cdd8e7">x maps to water and road:</text>
+<text x="480" y="282" font-size="14" text-anchor="middle" fill="#cdd8e7">ambiguous_or_unresolved</text>
+<text x="480" y="306" font-size="13" text-anchor="middle" fill="#ffad85">targets: road, water</text>
+
+<rect x="648" y="84" width="288" height="236" rx="16" fill="#182438" stroke="#7a4d3a"/>
+<text x="792" y="114" font-size="16" font-weight="700" text-anchor="middle" fill="#ffad85">Cycle  |  exit 1</text>
+<g font-size="15" text-anchor="middle" fill="#f4f7fb">
+<rect x="702" y="168" width="60" height="34" rx="8" fill="#101827" stroke="#ffad85"/><text x="732" y="190">y</text>
+<rect x="822" y="168" width="60" height="34" rx="8" fill="#101827" stroke="#ffad85"/><text x="852" y="190">z</text>
+</g>
+<path d="M762 176 H820" stroke="#ffad85" stroke-width="2" marker-end="url(#ab)"/>
+<path d="M822 194 H764" stroke="#ffad85" stroke-width="2" marker-end="url(#ab)"/>
+<text x="792" y="248" font-size="14" text-anchor="middle" fill="#cdd8e7">y to z to y never reaches a</text>
+<text x="792" y="268" font-size="14" text-anchor="middle" fill="#cdd8e7">canonical class: cycle</text>
+<text x="792" y="300" font-size="13" text-anchor="middle" fill="#ffad85">targets: none  |  bad_aliases: 3 in total</text>
+</g>
+</svg>

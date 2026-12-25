@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-labelledby="t d">
+<title id="t">AliasGraphLens</title>
+<desc id="d">Resolve class aliases and witness ambiguous, cyclic, or dangling mappings.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1524"/><stop offset="1" stop-color="#14213a"/></linearGradient>
+<linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#52d9b0"/><stop offset="1" stop-color="#75b8f6"/></linearGradient>
+<marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#75b8f6"/></marker>
+</defs>
+<rect width="960" height="280" rx="22" fill="url(#bg)"/>
+<rect width="960" height="6" fill="url(#bar)"/>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<text x="48" y="58" font-size="13" letter-spacing="4" fill="#8da9c6">LABEL TAXONOMY / ALIAS GRAPH CHECK</text>
+<text x="48" y="116" font-size="52" font-weight="700" fill="#f3f7ff">AliasGraphLens</text>
+<text x="48" y="152" font-size="18" fill="#b9c9df">Resolve class aliases and witness ambiguous,</text>
+<text x="48" y="176" font-size="18" fill="#b9c9df">cyclic, or dangling mappings.</text>
+<rect x="48" y="206" width="150" height="32" rx="16" fill="#182438" stroke="#34465f"/>
+<text x="123" y="227" font-size="14" text-anchor="middle" fill="#52d9b0">zero dependencies</text>
+<rect x="210" y="206" width="150" height="32" rx="16" fill="#182438" stroke="#34465f"/>
+<text x="285" y="227" font-size="14" text-anchor="middle" fill="#75b8f6">deterministic JSON</text>
+<rect x="372" y="206" width="120" height="32" rx="16" fill="#182438" stroke="#34465f"/>
+<text x="432" y="227" font-size="14" text-anchor="middle" fill="#ffad85">CI exit codes</text>
+</g>
+<rect x="528" y="36" width="384" height="208" rx="16" fill="#101a2c" stroke="#34465f"/>
+<circle cx="552" cy="62" r="5" fill="#ff6b6b"/><circle cx="570" cy="62" r="5" fill="#ffd166"/><circle cx="588" cy="62" r="5" fill="#52d9b0"/>
+<g xml:space="preserve" font-family="Consolas, 'Courier New', monospace" font-size="14">
+<text x="552" y="98" fill="#8da9c6">$ aliasgraphlens examples/flagged.json</text>
+<text x="552" y="126" fill="#ffad85">AliasGraphLens  |  REVIEW</text>
+<text x="552" y="150" fill="#cdd8e7">  canonical_classes          2</text>
+<text x="552" y="172" fill="#cdd8e7">  aliases                    3</text>
+<text x="552" y="194" fill="#cdd8e7">  bad_aliases                3</text>
+<text x="552" y="226" fill="#8da9c6">exit 1</text>
+</g>
+</svg>

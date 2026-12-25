@@ -1,17 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img"><title>AliasGraphLens actual fixture results</title>
-<rect width="1200" height="680" rx="26" fill="#101827"/>
-<path d="M0 0 H1200 V8 H0Z" fill="#75b8f6"/>
-<text x="60" y="65" font-family="sans-serif" font-size="16" letter-spacing="4" fill="#93a6bf">LOCAL TOOLS / VERIFIED FIXTURES</text>
-<text x="60" y="125" font-family="sans-serif" font-size="54" font-weight="700" fill="#f3f7ff">AliasGraphLens</text>
-<text x="60" y="165" font-family="sans-serif" font-size="22" fill="#b9c9df">Resolve class aliases and witness ambiguous, cyclic, or dangling mappings.</text>
-<rect x="60" y="210" width="520" height="390" rx="22" fill="#182438" stroke="#34465f"/>
-<circle cx="98" cy="252" r="8" fill="#52d9b0"/><text x="120" y="259" font-size="20" font-family="sans-serif" font-weight="600" fill="#52d9b0">CLEAN • exit 0</text>
-<text x="90" y="307" font-size="19" font-family="monospace" fill="#cdd8e7">canonical classes</text><text x="550" y="307" text-anchor="end" font-size="23" font-family="monospace" fill="#f4f7fb">2</text><path d="M90 320 H550" stroke="#2c3d55"/>
-<text x="90" y="352" font-size="19" font-family="monospace" fill="#cdd8e7">aliases</text><text x="550" y="352" text-anchor="end" font-size="23" font-family="monospace" fill="#f4f7fb">2</text><path d="M90 365 H550" stroke="#2c3d55"/>
-<text x="90" y="397" font-size="19" font-family="monospace" fill="#cdd8e7">bad aliases</text><text x="550" y="397" text-anchor="end" font-size="23" font-family="monospace" fill="#f4f7fb">0</text><path d="M90 410 H550" stroke="#2c3d55"/>
-<rect x="620" y="210" width="520" height="390" rx="22" fill="#182438" stroke="#34465f"/>
-<circle cx="658" cy="252" r="8" fill="#ffad85"/><text x="680" y="259" font-size="20" font-family="sans-serif" font-weight="600" fill="#ffad85">FLAGGED • exit 1</text>
-<text x="650" y="307" font-size="19" font-family="monospace" fill="#cdd8e7">canonical classes</text><text x="1110" y="307" text-anchor="end" font-size="23" font-family="monospace" fill="#f4f7fb">2</text><path d="M650 320 H1110" stroke="#2c3d55"/>
-<text x="650" y="352" font-size="19" font-family="monospace" fill="#cdd8e7">aliases</text><text x="1110" y="352" text-anchor="end" font-size="23" font-family="monospace" fill="#f4f7fb">3</text><path d="M650 365 H1110" stroke="#2c3d55"/>
-<text x="650" y="397" font-size="19" font-family="monospace" fill="#cdd8e7">bad aliases</text><text x="1110" y="397" text-anchor="end" font-size="23" font-family="monospace" fill="#f4f7fb">3</text><path d="M650 410 H1110" stroke="#2c3d55"/>
-<text x="60" y="646" font-size="18" font-family="monospace" fill="#8da9c6">Actual synthetic fixture runs • Python 3.11+ • no API or GPU required</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="364" viewBox="0 0 960 364" role="img" aria-labelledby="t">
+<title id="t">AliasGraphLens CLI run on the committed fixtures</title>
+<rect width="960" height="364" rx="16" fill="#0d1524"/>
+<rect width="960" height="38" rx="16" fill="#182438"/>
+<rect y="22" width="960" height="16" fill="#182438"/>
+<circle cx="26" cy="19" r="6" fill="#ff6b6b"/><circle cx="48" cy="19" r="6" fill="#ffd166"/><circle cx="70" cy="19" r="6" fill="#52d9b0"/>
+<text x="480" y="24" font-family="Consolas, 'Courier New', monospace" font-size="13" text-anchor="middle" fill="#8da9c6">aliasgraphlens - examples</text>
+<g xml:space="preserve" font-family="Consolas, 'Courier New', monospace" font-size="15">
+<text x="28" y="72" fill="#8da9c6">$ aliasgraphlens examples/clean.json</text>
+<text x="28" y="96" fill="#52d9b0">AliasGraphLens  |  PASS</text>
+<text x="28" y="116" fill="#cdd8e7">  canonical_classes          2</text>
+<text x="28" y="136" fill="#cdd8e7">  aliases                    2</text>
+<text x="28" y="156" fill="#cdd8e7">  bad_aliases                0</text>
+<text x="28" y="176" fill="#cdd8e7">  use --json for diagnostic details</text>
+<text x="28" y="196" fill="#52d9b0">$ echo exit $?   # 0</text>
+<text x="28" y="230" fill="#8da9c6">$ aliasgraphlens examples/flagged.json</text>
+<text x="28" y="254" fill="#ffad85">AliasGraphLens  |  REVIEW</text>
+<text x="28" y="274" fill="#cdd8e7">  canonical_classes          2</text>
+<text x="28" y="294" fill="#cdd8e7">  aliases                    3</text>
+<text x="28" y="314" fill="#cdd8e7">  bad_aliases                3</text>
+<text x="28" y="334" fill="#ffad85">$ echo exit $?   # 1</text>
+<text x="520" y="72" fill="#8da9c6">$ aliasgraphlens missing.json</text>
+<text x="520" y="96" font-size="13" fill="#ff6b6b">input error: [Errno 2] No such file or directory:</text>
+<text x="520" y="116" fill="#ff6b6b">'missing.json'</text>
+<text x="520" y="136" fill="#ff6b6b">$ echo exit $?   # 2</text>
+<text x="520" y="230" fill="#8da9c6">exit codes</text>
+<text x="520" y="254" fill="#cdd8e7">0  all aliases resolve cleanly</text>
+<text x="520" y="274" fill="#cdd8e7">1  valid input, flagged aliases</text>
+<text x="520" y="294" fill="#cdd8e7">2  invalid input or I/O error</text>
+</g>
+</svg>
