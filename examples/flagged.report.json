@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "canonical_classes": 2,
+    "aliases": 3,
+    "bad_aliases": 3
+  },
+  "details": {
+    "resolution": {
+      "x": {
+        "targets": [
+          "road",
+          "water"
+        ],
+        "dangling": [],
+        "cycles": [],
+        "flags": [
+          "ambiguous_or_unresolved"
+        ]
+      },
+      "y": {
+        "targets": [],
+        "dangling": [],
+        "cycles": [
+          "y"
+        ],
+        "flags": [
+          "ambiguous_or_unresolved",
+          "cycle"
+        ]
+      },
+      "z": {
+        "targets": [],
+        "dangling": [],
+        "cycles": [
+          "z"
+        ],
+        "flags": [
+          "ambiguous_or_unresolved",
+          "cycle"
+        ]
+      }
+    },
+    "bad_aliases": [
+      "x",
+      "y",
+      "z"
+    ]
+  }
+}

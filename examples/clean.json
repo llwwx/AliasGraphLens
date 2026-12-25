@@ -1,0 +1,16 @@
+{
+  "canonical": [
+    "water",
+    "road"
+  ],
+  "edges": [
+    {
+      "source": "river",
+      "target": "water"
+    },
+    {
+      "source": "stream",
+      "target": "river"
+    }
+  ]
+}

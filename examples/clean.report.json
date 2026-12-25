@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "canonical_classes": 2,
+    "aliases": 2,
+    "bad_aliases": 0
+  },
+  "details": {
+    "resolution": {
+      "river": {
+        "targets": [
+          "water"
+        ],
+        "dangling": [],
+        "cycles": [],
+        "flags": []
+      },
+      "stream": {
+        "targets": [
+          "water"
+        ],
+        "dangling": [],
+        "cycles": [],
+        "flags": []
+      }
+    },
+    "bad_aliases": []
+  }
+}
