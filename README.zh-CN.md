@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="AliasGraphLens 横幅" width="960">
+<img src="assets/banner.zh-CN.svg" alt="AliasGraphLens · bank 经 riverside 指向 water，经 verge 指向 road" width="100%">
 
-**解析类别别名，并给出歧义、循环或悬空映射的具体证据。**
-
-<img src="assets/badges.zh-CN.svg" alt="python 3.11+, dependencies 0, version 0.1.0, ruff 0.17.8, license 0BSD" height="22">
+**沿映射边追踪有歧义的类别别名，查明它会落到哪些规范类别。**
 
 [English](README.md) · 简体中文
 
 [为什么需要](#为什么需要-aliasgraphlens) · [快速开始](#快速开始) · [工作原理](#工作原理) · [集成示例](#集成示例) · [输入契约](#输入契约) · [CLI 参考](#cli-参考) · [范围与限制](#范围与限制) · [开发与验证](#开发与验证)
 
 </div>
+
+合并标签时，河岸可能被错误归到道路。先找出有歧义的名称，再顺着两条路径找到词义分开的那一处映射。
 
 ## 一分钟上手 · 找到标签分叉的那条边
 
@@ -47,6 +47,8 @@ python aliasgraphlens.py examples/ambiguous_path.json --json
 
 选择一个已声明的源节点。只有它在 `details.resolution` 中增加 `witnesses`。按名称排序后深度优先遍历，每个终点、悬空名和循环回到的节点各保留一条路径，路径不保证最短。遇到规范名即停止，其作为源节点时另列出被忽略的 `outgoing` 边。追踪不改变校验和退出码。
 
+<img src="assets/demo.zh-CN.svg" alt="ambiguous_path.json 的终端结果及退出码 1" width="100%">
+
 ## 为什么需要 AliasGraphLens
 
 标签字典会随时间不断长出别名：一个标注工具写 `river`，另一个写 `stream`，第三个又把两者合并成 `water`。扁平的 `别名 -> 类别` 表无法告诉你这种增长何时出了问题。常见故障：
@@ -58,9 +60,9 @@ python aliasgraphlens.py examples/ambiguous_path.json --json
 
 AliasGraphLens 对每个别名各做一次有向图遍历，报告它到达了哪些规范类别，并给出失败背后的确切证据（循环成员、悬空名称）。
 
-<div align="center">
-<img src="assets/concept.zh-CN.svg" alt="来自示例文件的正常链、歧义别名与循环" width="960">
-</div>
+<img src="assets/concept.zh-CN.svg" alt="bank 经 riverside 指向 water，经 verge 指向 road" width="100%">
+
+只有 `bank` 通向两个目标。修正源别名时可以保留 `riverside` 与 `verge` 各自明确的下游映射。
 
 ### 只改一处，验证判定边界
 
@@ -106,10 +108,6 @@ aliasgraphlens examples/flagged.json --json
 python aliasgraphlens.py examples/clean.json
 python -m aliasgraphlens examples/flagged.json
 ```
-
-<div align="center">
-<img src="assets/demo.zh-CN.svg" alt="CLI 在示例文件上的终端输出与退出码" width="960">
-</div>
 
 ## 工作原理
 
@@ -236,6 +234,8 @@ aliasgraphlens [-h] [--version] [--json] input
 - 报告不含时间戳或机器相关数据，可放心做 diff 并提交。
 
 ## 开发与验证
+
+<img src="assets/badges.zh-CN.svg" alt="python 3.11+, dependencies 0, version 0.1.0, ruff 0.17.8, license 0BSD" height="22">
 
 CI 工作流（[.github/workflows/ci.yml](.github/workflows/ci.yml)）在 Linux、Windows、macOS 上以 Python 3.11 和 3.12 运行：
 

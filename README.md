@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="AliasGraphLens banner" width="960">
+<img src="assets/banner.svg" alt="AliasGraphLens · Two routes from bank, through riverside to water and through verge to road" width="100%">
 
-**Resolve class aliases and witness ambiguous, cyclic, or dangling mappings.**
-
-<img src="assets/badges.svg" alt="python 3.11+, dependencies 0, version 0.1.0, ruff 0.17.8, license 0BSD" height="22">
+**Trace an ambiguous class alias through every edge to the canonical labels it can reach.**
 
 English · [简体中文](README.zh-CN.md)
 
 [Why](#why-aliasgraphlens) · [Quick Start](#quick-start) · [How It Works](#how-it-works) · [Integration Recipes](#integration-recipes) · [Input Contract](#input-contract) · [CLI Reference](#cli-reference) · [Scope and Limits](#scope-and-limits) · [Development](#development-and-verification)
 
 </div>
+
+A label merge can silently turn a river bank into a road. Start with the ambiguous name, follow both paths, then change the mapping where the meanings split.
 
 ## One minute · Find the edge that splits a label
 
@@ -47,6 +47,8 @@ python aliasgraphlens.py examples/ambiguous_path.json --json
 
 Choose one declared source. Under `details.resolution`, only that source gains `witnesses`. Sorted depth-first traversal retains one path per target, dangling endpoint or repeated cycle node. The paths can be longer than the shortest route. Canonical names stop traversal, so a canonical source also exposes its ignored `outgoing` edges. Tracing leaves validation and exit codes unchanged.
 
+<img src="assets/demo.svg" alt="ambiguous_path.json · AliasGraphLens terminal output and exit 1" width="100%">
+
 ## Why AliasGraphLens?
 
 Label dictionaries grow aliases over time: one annotation tool says `river`, another says `stream`, a third merges both into `water`. A flat `alias -> class` table cannot tell you when that growth went wrong. Typical failures:
@@ -58,9 +60,9 @@ Label dictionaries grow aliases over time: one annotation tool says `river`, ano
 
 AliasGraphLens walks the declared directed graph once per alias and reports, for each one, the canonical classes it reaches plus the exact witnesses (cycle members, dangling names) behind any failure.
 
-<div align="center">
-<img src="assets/concept.svg" alt="Clean chain, ambiguous alias, and cycle examples from the committed fixtures" width="960">
-</div>
+<img src="assets/concept.svg" alt="Two routes from bank, through riverside to water and through verge to road" width="100%">
+
+Only `bank` has two destinations. Keep the unambiguous links from `riverside` and `verge` when you correct the source alias.
 
 ### A single change that triggers review
 
@@ -106,10 +108,6 @@ Or run it straight from a checkout without installing:
 python aliasgraphlens.py examples/clean.json
 python -m aliasgraphlens examples/flagged.json
 ```
-
-<div align="center">
-<img src="assets/demo.svg" alt="Terminal output of the CLI on the committed fixtures with exit codes" width="960">
-</div>
 
 ## How It Works
 
@@ -236,6 +234,8 @@ aliasgraphlens [-h] [--version] [--json] input
 - Reports carry no timestamps or machine-specific data, so they are safe to diff and commit.
 
 ## Development and Verification
+
+<img src="assets/badges.svg" alt="python 3.11+, dependencies 0, version 0.1.0, ruff 0.17.8, license 0BSD" height="22">
 
 The CI workflow ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs on Linux, Windows, and macOS with Python 3.11 and 3.12:
 

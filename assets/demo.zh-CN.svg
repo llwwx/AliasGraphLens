@@ -1,30 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="364" viewBox="0 0 960 364" role="img" xml:lang="zh-CN">
-<title>AliasGraphLens 命令行输出</title>
-<rect x="0" y="0" width="960" height="364" fill="#0a1426" rx="18" stroke="none"/>
-<text x="29" y="40" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="start">AliasGraphLens</text>
-<text x="928" y="39" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">命令行  /  样例实测</text>
-<g xml:space="preserve">
-<rect x="22" y="61" width="451" height="279" fill="#101e32" rx="13" stroke="#304363"/>
-<circle cx="42" cy="85" r="5" fill="#6de6c4"/>
-<text x="57" y="91" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="650" fill="#6de6c4" text-anchor="start">检查通过</text>
-<text x="449" y="91" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="500" fill="#b7c8df" text-anchor="end">退出码 0</text>
-<rect x="22" y="107" width="451" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="37" y="136" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="550" fill="#78eac6" text-anchor="start">$ aliasgraphlens examples/clean.json</text>
-<text x="37" y="161" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#6de6c4" text-anchor="start">AliasGraphLens  |  PASS</text>
-<text x="37" y="185" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  canonical_classes          2</text>
-<text x="37" y="209" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  aliases                    2</text>
-<text x="37" y="233" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  bad_aliases                0</text>
-<text x="37" y="257" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#b7c8df" text-anchor="start">  use --json for diagnostic details</text>
-<rect x="487" y="61" width="451" height="279" fill="#101e32" rx="13" stroke="#304363"/>
-<circle cx="507" cy="85" r="5" fill="#ffbd7d"/>
-<text x="522" y="91" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="650" fill="#ffbd7d" text-anchor="start">需要复核</text>
-<text x="914" y="91" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="500" fill="#b7c8df" text-anchor="end">退出码 1</text>
-<rect x="487" y="107" width="451" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="502" y="136" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="550" fill="#78eac6" text-anchor="start">$ aliasgraphlens examples/flagged.json</text>
-<text x="502" y="161" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#ffbd7d" text-anchor="start">AliasGraphLens  |  REVIEW</text>
-<text x="502" y="185" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  canonical_classes          2</text>
-<text x="502" y="209" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  aliases                    3</text>
-<text x="502" y="233" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  bad_aliases                3</text>
-<text x="502" y="257" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#b7c8df" text-anchor="start">  use --json for diagnostic details</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="364" viewBox="0 0 960 364" role="img" aria-labelledby="title desc" font-family="Arial,'Helvetica Neue','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title id="title">AliasGraphLens · ambiguous_path.json</title>
+<desc id="desc">AliasGraphLens  |  REVIEW
+  canonical_classes          2
+  aliases                    3
+  bad_aliases                1
+  use --json for diagnostic details
+</desc>
+<rect x="0" y="0" width="960" height="364" rx="0" fill="#f7f2e9"/>
+<rect x="24" y="24" width="912" height="316" rx="15" fill="#201933"/>
+<rect x="24" y="24" width="912" height="57" rx="13" fill="#f9efdb" opacity="0.085"/>
+<text x="48" y="60" font-size="20" fill="#f9efdb" font-weight="500" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">$ python aliasgraphlens.py examples/ambiguous_path.json</text>
+<text x="895" y="61" font-size="17" fill="#ffb486" font-weight="700" text-anchor="end" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace" letter-spacing="1.3">EXIT 1</text>
+<g xml:space="preserve" style="white-space:pre">
+<text style="white-space:pre" x="48" y="126" font-size="18" fill="#ffb486" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">AliasGraphLens  |  REVIEW</text>
+<text style="white-space:pre" x="48" y="169" font-size="18" fill="#f9efdb" font-weight="500" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">  canonical_classes          2</text>
+<text style="white-space:pre" x="48" y="212" font-size="18" fill="#f9efdb" font-weight="500" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">  aliases                    3</text>
+<text style="white-space:pre" x="48" y="255" font-size="18" fill="#f9efdb" font-weight="500" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">  bad_aliases                1</text>
+<text style="white-space:pre" x="48" y="298" font-size="18" fill="#f9efdb" font-weight="500" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">  use --json for diagnostic details</text>
+</g>
+<g transform="translate(603 102) rotate(0) scale(1)">
+<text x="0" y="22" font-size="15" fill="#78ebdd" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace" letter-spacing="0.9">唯一歧义项</text>
+<text x="0" y="96" font-size="55" fill="#f9efdb" font-weight="700" font-family="Georgia,'Times New Roman','Songti SC','SimSun',serif">bank</text>
+<text x="0" y="149" font-size="22" fill="#78ebdd" font-weight="600" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">→ water</text>
+<text x="0" y="190" font-size="22" fill="#ffb486" font-weight="600" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">→ road</text>
 </g>
 </svg>
