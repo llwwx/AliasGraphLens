@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="352" viewBox="0 0 960 352" role="img" aria-labelledby="title desc" font-family="Arial,'Helvetica Neue','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
 <title id="title">Two routes from bank, through riverside to water and through verge to road</title>
-<desc id="desc">Only ¤bank¤ has two destinations. Keep the unambiguous links from ¤riverside¤ and ¤verge¤ when you correct the source alias.</desc>
+<desc id="desc">Only bank has two destinations. Keep the unambiguous links from riverside and verge when you correct the source alias.</desc>
 <rect x="0" y="0" width="960" height="352" rx="0" fill="#f7f2e9"/>
 <text x="44" y="53" font-size="31" fill="#201933" font-weight="700">One name, two destinations</text>
 <text x="914" y="51" font-size="17" fill="#554286" font-weight="600" text-anchor="end" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">ambiguous_path.json</text>
