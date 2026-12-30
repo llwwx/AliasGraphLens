@@ -12,6 +12,41 @@ English · [简体中文](README.zh-CN.md)
 
 </div>
 
+## One minute · Find the edge that splits a label
+
+The alias `bank` reaches both water and road. Set `"trace_alias": "bank"` to locate the two branches before editing your label map.
+
+Run from the checkout with Python 3.11+. No install needed.
+
+```bash
+python aliasgraphlens.py examples/ambiguous_path.json --json
+```
+
+[Input](examples/ambiguous_path.json) · [Full report](examples/ambiguous_path.report.json) · Exit `1` · `details.resolution.bank.witnesses`
+
+```json
+[
+  {
+    "kind": "target",
+    "path": [
+      "bank",
+      "riverside",
+      "water"
+    ]
+  },
+  {
+    "kind": "target",
+    "path": [
+      "bank",
+      "verge",
+      "road"
+    ]
+  }
+]
+```
+
+Choose one declared source. Under `details.resolution`, only that source gains `witnesses`. Sorted depth-first traversal retains one path per target, dangling endpoint or repeated cycle node. The paths can be longer than the shortest route. Canonical names stop traversal, so a canonical source also exposes its ignored `outgoing` edges. Tracing leaves validation and exit codes unchanged.
+
 ## Why AliasGraphLens?
 
 Label dictionaries grow aliases over time: one annotation tool says `river`, another says `stream`, a third merges both into `water`. A flat `alias -> class` table cannot tell you when that growth went wrong. Typical failures:

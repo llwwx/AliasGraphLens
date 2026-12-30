@@ -1,0 +1,25 @@
+{
+  "canonical": [
+    "water",
+    "road"
+  ],
+  "trace_alias": "bank",
+  "edges": [
+    {
+      "source": "bank",
+      "target": "riverside"
+    },
+    {
+      "source": "riverside",
+      "target": "water"
+    },
+    {
+      "source": "bank",
+      "target": "verge"
+    },
+    {
+      "source": "verge",
+      "target": "road"
+    }
+  ]
+}

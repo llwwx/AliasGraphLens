@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "canonical_classes": 2,
+    "aliases": 3,
+    "bad_aliases": 1
+  },
+  "details": {
+    "resolution": {
+      "bank": {
+        "targets": [
+          "road",
+          "water"
+        ],
+        "dangling": [],
+        "cycles": [],
+        "flags": [
+          "ambiguous_or_unresolved"
+        ],
+        "witnesses": [
+          {
+            "kind": "target",
+            "path": [
+              "bank",
+              "riverside",
+              "water"
+            ]
+          },
+          {
+            "kind": "target",
+            "path": [
+              "bank",
+              "verge",
+              "road"
+            ]
+          }
+        ]
+      },
+      "riverside": {
+        "targets": [
+          "water"
+        ],
+        "dangling": [],
+        "cycles": [],
+        "flags": []
+      },
+      "verge": {
+        "targets": [
+          "road"
+        ],
+        "dangling": [],
+        "cycles": [],
+        "flags": []
+      }
+    },
+    "bad_aliases": [
+      "bank"
+    ]
+  }
+}

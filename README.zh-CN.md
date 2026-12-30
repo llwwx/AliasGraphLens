@@ -12,6 +12,41 @@
 
 </div>
 
+## 一分钟上手 · 找到标签分叉的那条边
+
+别名 `bank` 同时指向水体和道路。设置 `"trace_alias": "bank"`，在修改标签字典前先看清两条分支。
+
+在仓库根目录使用 Python 3.11+，无需安装。
+
+```bash
+python aliasgraphlens.py examples/ambiguous_path.json --json
+```
+
+[完整输入](examples/ambiguous_path.json) · [完整报告](examples/ambiguous_path.report.json) · 退出码 `1` · `details.resolution.bank.witnesses`
+
+```json
+[
+  {
+    "kind": "target",
+    "path": [
+      "bank",
+      "riverside",
+      "water"
+    ]
+  },
+  {
+    "kind": "target",
+    "path": [
+      "bank",
+      "verge",
+      "road"
+    ]
+  }
+]
+```
+
+选择一个已声明的源节点。只有它在 `details.resolution` 中增加 `witnesses`。按名称排序后深度优先遍历，每个终点、悬空名和循环回到的节点各保留一条路径，路径不保证最短。遇到规范名即停止，其作为源节点时另列出被忽略的 `outgoing` 边。追踪不改变校验和退出码。
+
 ## 为什么需要 AliasGraphLens
 
 标签字典会随时间不断长出别名：一个标注工具写 `river`，另一个写 `stream`，第三个又把两者合并成 `water`。扁平的 `别名 -> 类别` 表无法告诉你这种增长何时出了问题。常见故障：

@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Resolve class aliases and witness ambiguous, cyclic, or dangling mappings."""
 
 from __future__ import annotations
 
@@ -70,6 +70,9 @@ def analyze(data, base_dir):
         graph.setdefault(a, set()).add(b)
     if len(graph) > 1000:
         raise ValueError("max 1000 aliases")
+    trace = data.get("trace_alias")
+    if "trace_alias" in data and (not isinstance(trace, str) or trace not in graph):
+        raise ValueError("trace_alias must be a declared source")
     details = {}
     bad = []
 
@@ -79,22 +82,34 @@ def analyze(data, base_dir):
         cycles = set()
         active = set()
         done = set()
+        path = []
+        witnesses = {}
+
+        def witness(kind, node):
+            # Keep one reproducible path per finding, even on a diamond graph.
+            if start == trace and (kind, node) not in witnesses:
+                witnesses[kind, node] = {"kind": kind, "path": [*path, node]}
 
         def walk(k):
             if k in active:
                 cycles.add(k)
+                witness("cycle", k)
                 return
             if k in done:
                 return
             if k in canon:
                 reached.add(k)
+                witness("target", k)
                 return
             if k not in graph:
                 dangling.add(k)
+                witness("dangling", k)
                 return
             active.add(k)
+            path.append(k)
             for nxt in sorted(graph[k]):
                 walk(nxt)
+            path.pop()
             active.remove(k)
             done.add(k)
 
@@ -111,12 +126,18 @@ def analyze(data, base_dir):
             flags.append("dangling")
         if start in canon:
             flags.append("canonical_has_edges")
-        return {
+        result = {
             "targets": sorted(reached),
             "dangling": sorted(dangling),
             "cycles": sorted(cycles),
             "flags": flags,
         }
+
+        if start == trace:
+            result["witnesses"] = list(witnesses.values())
+            if start in canon:
+                result["outgoing"] = sorted(graph[start])
+        return result
 
     for start in sorted(graph):
         details[start] = resolve(start)
@@ -145,7 +166,7 @@ def main(argv=None):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, OverflowError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:
